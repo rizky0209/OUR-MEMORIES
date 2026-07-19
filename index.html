@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Kamu ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+background:linear-gradient(-45deg,#ff758c,#ff7eb3,#a18cd1,#89f7fe);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+
+width:90%;
+max-width:800px;
+padding:50px;
+border-radius:25px;
+text-align:center;
+
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(18px);
+box-shadow:0 8px 35px rgba(0,0,0,.2);
+
+animation:muncul 1.5s;
+
+}
+
+@keyframes muncul{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+h1{
+
+font-family:'Great Vibes',cursive;
+font-size:72px;
+color:white;
+margin-bottom:20px;
+text-shadow:0 0 20px rgba(255,255,255,.6);
+
+}
+
+#typing{
+
+font-size:18px;
+line-height:1.9;
+color:white;
+min-height:210px;
+
+}
+
+button{
+
+margin-top:25px;
+padding:15px 40px;
+border:none;
+border-radius:50px;
+
+font-size:18px;
+font-weight:600;
+font-family:'Poppins',sans-serif;
+
+cursor:pointer;
+
+background:white;
+color:#ff4d8d;
+
+transition:.4s;
+
+}
+
+button:hover{
+
+transform:scale(1.08);
+box-shadow:0 0 25px white;
+
+}
+
+.heart{
+
+position:absolute;
+bottom:-20px;
+
+font-size:25px;
+
+color:white;
+
+animation:love linear infinite;
+
+opacity:.8;
+
+}
+
+@keyframes love{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+
+transform:translateY(-120vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+.fade{
+
+animation:fade 1s forwards;
+
+}
+
+@keyframes fade{
+
+to{
+
+opacity:0;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Untuk Kamu ❤️</h1>
+
+<p id="typing"></p>
+
+<button onclick="buka()">
+Lihat Kenangan 📸
+</button>
+
+</div>
+
+<script>
+
+const text=`
+
+Hai.
+
+honeyy Website kecil ini mungkin sederhana.
+
+Tapi setiap kata yang ada di sini
+dibuat karena ada seseorang
+yang pernah membuat hariku terasa lebih indah.
+
+Terima kasih sudah hadir.
+
+Terima kasih untuk semua tawa,
+cerita,
+dan setiap foto yang berhasil mengabadikan momen kita.
+
+Semoga setiap kenangan
+tetap hidup,
+meski waktu terus berjalan.
+
+❤️
+
+`;
+
+let i=0;
+
+function ketik(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(ketik,38);
+
+}
+
+}
+
+ketik();
+
+function buka(){
+
+document.body.classList.add("fade");
+
+setTimeout(()=>{
+
+location.href="gallery.html";
+
+},1000);
+
+}
+
+function love(){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=(20+Math.random()*25)+"px";
+
+h.style.animationDuration=(5+Math.random()*4)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},9000);
+
+}
+
+setInterval(love,350);
+
+</script>
+
+</body>
+</html>
